@@ -517,6 +517,19 @@ def lan_url():
     return f"http://{ip}:{PORT}"
 
 
+def site_url(request):
+    """Address customers should scan. On a laptop this is the Wi-Fi address; behind a host such as
+    Render it is the public website address taken from the request the owner is making."""
+    host = (request.headers.get("host") or "").strip()
+    name = host.split(":")[0].lower()
+    if not host or name in ("localhost", "127.0.0.1", "::1", "[::1]") or name.startswith(("10.", "192.168.", "172.")):
+        return lan_url()
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+    if proto not in ("http", "https"):
+        proto = "https"
+    return f"{proto}://{host}"
+
+
 # ---------- pages ----------
 def page(name):
     return FileResponse(db.BASE / "static" / name, headers={"Cache-Control": "no-cache"})
@@ -1156,12 +1169,12 @@ def set_available(dish_id: int, body: AvailableIn, restaurant_id: int = Depends(
 
 # ---------- admin (owner) ----------
 @app.get("/api/admin")
-def admin_state(restaurant_id: int = Depends(admin_auth)):
+def admin_state(request: Request, restaurant_id: int = Depends(admin_auth)):
     membership = db.restaurant_membership(restaurant_id)
     with db.tenant_tx(restaurant_id) as con:
         expire_unpaid(con)
         s = db.get_settings(con)
-        base = (s["public_url"] or lan_url()).rstrip("/")
+        base = (s["public_url"] or site_url(request)).rstrip("/")
         tables = []
         for t in con.execute("SELECT * FROM tables ORDER BY id").fetchall():
             url = f"{base}/t/{t['token']}"

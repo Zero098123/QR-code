@@ -114,8 +114,9 @@ function editDish(x) {
       <div class="row"><button type="button" class="alt" id="pick">Choose photo from device</button><button type="button" class="alt" id="rmph" hidden>Remove photo</button></div></div>
     <label>Options, one group per line <textarea id="o" rows="4" placeholder="Spice (one): Mild, Hot&#10;Extras (many): Egg=4000"></textarea></label>
     <div class="row"><button>Save</button><button type="button" class="alt" id="cancel">Cancel</button></div></form>`;
+  translateWholeDocument(dlg);
   let image = x ? x.image : "";
-  const showPhoto = () => { $("#pv").innerHTML = image ? `<img class="pv" src="${esc(image)}" alt="">` : ""; $("#rmph").hidden = !image; $("#pick").textContent = image ? "Change photo" : "Choose photo from device"; };
+  const showPhoto = () => { $("#pv").innerHTML = image ? `<img class="pv" src="${esc(image)}" alt="">` : ""; $("#rmph").hidden = !image; $("#pick").textContent = t(image ? "Change photo" : "Choose photo from device"); };
   showPhoto();
   $("#pick").onclick = () => $("#pf").click();
   $("#rmph").onclick = () => { image = ""; showPhoto(); };

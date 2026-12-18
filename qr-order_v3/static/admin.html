@@ -6,7 +6,7 @@
 <section id="settings" class="narrow"><form id="sform" class="card">
 <label>Restaurant name <input name="restaurant" required maxlength="60"></label>
 <label>Service mode <select name="service_mode"><option value="pickup">Counter pickup only</option><option value="waiter">In-table service only</option><option value="both">Both (customer chooses)</option></select></label>
-<label>Public address (leave empty on local Wi-Fi) <input name="public_url" placeholder="http://192.168.1.5:8000"></label>
+<label>Public address (leave empty to use this website's address) <input name="public_url" placeholder="http://192.168.1.5:8000"></label>
 <h2>Payment</h2>
 <label>Payment mode <select name="payment_mode"><option value="demo">Demo payment (always succeeds)</option><option value="external">Restaurant's own Payme / Click / bank QR (cashier confirms)</option></select></label>
 <label>Payment app name <input name="payment_provider" maxlength="60" placeholder="Payme, Click, Milliy Bank"></label>

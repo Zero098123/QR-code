@@ -130,7 +130,7 @@ const translations = {
     "Settings": "Sozlamalar", "Restaurant name": "Restoran nomi",
     "Service mode": "Xizmat turi", "Counter pickup only": "Faqat peshtaxta orqali olish",
     "In-table service only": "Faqat stolga xizmat", "Both (customer chooses)": "Ikkalasi (mijoz tanlaydi)",
-    "Public address (leave empty on local Wi-Fi)": "Ochiq manzil (mahalliy Wi-Fi uchun bo'sh qoldiring)",
+    "Public address (leave empty to use this website's address)": "Ochiq manzil (shu saytning manzilidan foydalanish uchun bo'sh qoldiring)",
     "Payment": "To'lov", "Payment mode": "To'lov rejimi",
     "Demo payment (always succeeds)": "Demo to'lov (doimo muvaffaqiyatli)",
     "Restaurant's own Payme / Click / bank QR (cashier confirms)": "Restoranning Payme / Click / bank QR kodi (kassir tasdiqlaydi)",
@@ -284,7 +284,7 @@ const translations = {
     "Restaurant name": "Название ресторана", "Service mode": "Режим обслуживания",
     "Counter pickup only": "Только самовывоз", "In-table service only": "Только обслуживание за столом",
     "Both (customer chooses)": "Оба варианта (выбирает клиент)",
-    "Public address (leave empty on local Wi-Fi)": "Публичный адрес (оставьте пустым для локального Wi-Fi)",
+    "Public address (leave empty to use this website's address)": "Публичный адрес (оставьте пустым, чтобы использовать адрес этого сайта)",
     "Payment": "Оплата", "Payment mode": "Режим оплаты",
     "Demo payment (always succeeds)": "Демо-оплата (всегда успешна)",
     "Restaurant's own Payme / Click / bank QR (cashier confirms)": "QR ресторана Payme / Click / банка (подтверждает кассир)",
@@ -401,6 +401,37 @@ Object.assign(translations.ru, {
   "Please sign in": "Пожалуйста, войдите", "Please sign in again": "Пожалуйста, войдите снова",
   "Your current password is incorrect": "Текущий пароль неверный",
   "An account with this phone number already exists": "Учётная запись с этим номером уже существует"
+});
+
+Object.assign(translations.uz, {
+ "New dish": "Yangi taom",
+ "Edit dish": "Taomni tahrirlash",
+ "Menu category": "Menyu toifasi",
+ "Choose or type a category": "Toifani tanlang yoki yozing",
+ "Customers get a filter tab for each category used by a dish. Choose a suggestion or type a new category.": "Mijozlar taom ishlatilgan har bir toifa uchun filtr yorlig'ini oladi. Tavsiyani tanlang yoki yangi toifa yozing.",
+ "Price (UZS)": "Narx (UZS)",
+ "Description": "Tavsif",
+ "Stock limit (leave empty for unlimited)": "Zaxira chegarasi (cheksiz uchun bo'sh qoldiring)",
+ "Photo (optional)": "Rasm (ixtiyoriy)",
+ "Choose photo from device": "Qurilmadan rasm tanlash",
+ "Change photo": "Rasmni almashtirish",
+ "Remove photo": "Rasmni olib tashlash",
+ "Options, one group per line": "Variantlar, har bir guruh alohida qatorda"
+});
+Object.assign(translations.ru, {
+ "New dish": "Новое блюдо",
+ "Edit dish": "Редактировать блюдо",
+ "Menu category": "Категория меню",
+ "Choose or type a category": "Выберите или введите категорию",
+ "Customers get a filter tab for each category used by a dish. Choose a suggestion or type a new category.": "Гости получают вкладку-фильтр для каждой категории, в которой есть блюдо. Выберите подсказку или введите новую категорию.",
+ "Price (UZS)": "Цена (UZS)",
+ "Description": "Описание",
+ "Stock limit (leave empty for unlimited)": "Лимит остатка (оставьте пустым — без лимита)",
+ "Photo (optional)": "Фото (необязательно)",
+ "Choose photo from device": "Выбрать фото на устройстве",
+ "Change photo": "Заменить фото",
+ "Remove photo": "Удалить фото",
+ "Options, one group per line": "Варианты, одна группа на строку"
 });
 
 let currentLang = store.get("language", "uz");

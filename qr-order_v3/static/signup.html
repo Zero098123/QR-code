@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/static/style.css"><title>Register restaurant</title></head><body>
+<header><h1>Register your restaurant</h1><a href="/login">Sign in</a></header>
+<main class="narrow">
+<form id="signup" class="card">
+<p>Submit your restaurant and owner details. You can sign in after the platform administrator approves the account.</p>
+<label>Restaurant name <input name="restaurant_name" required minlength="2" maxlength="60"></label>
+<label>Your name <input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>Phone number <input name="phone" type="tel" required minlength="7" maxlength="24" autocomplete="tel"></label>
+<label>Password (at least 12 characters) <input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<button>Submit for approval</button>
+<p id="message" class="muted" role="status"></p>
+<p>Already registered? <a href="/login">Sign in</a></p>
+</form>
+</main>
+<script src="/static/common.js"></script><script src="/static/signup.js"></script></body></html>

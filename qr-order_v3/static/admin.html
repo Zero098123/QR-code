@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/static/style.css?v=6"><title>Admin</title></head><body>
+<header><h1 data-i18n="Admin">Admin</h1></header>
+<main id="app" hidden>
+<div id="membership"></div>
+<div class="tabs"><button data-tab="settings">Settings</button><button data-tab="menu" class="alt">Menu</button><button data-tab="tables" class="alt">Tables and QR</button><button data-tab="sales" class="alt">Today's sales</button><button data-tab="staff" class="alt">Staff</button></div>
+<section id="settings" class="narrow"><form id="sform" class="card">
+<label>Restaurant name <input name="restaurant" required maxlength="60"></label>
+<label>Service mode <select name="service_mode"><option value="pickup">Counter pickup only</option><option value="waiter">In-table service only</option><option value="both">Both (customer chooses)</option></select></label>
+<label>Public address (leave empty on local Wi-Fi) <input name="public_url" placeholder="http://192.168.1.5:8000"></label>
+<h2>Payment</h2>
+<label>Payment mode <select name="payment_mode"><option value="demo">Demo payment (always succeeds)</option><option value="external">Restaurant's own Payme / Click / bank QR (cashier confirms)</option></select></label>
+<label>Payment app name <input name="payment_provider" maxlength="60" placeholder="Payme, Click, Milliy Bank"></label>
+<input type="hidden" name="payment_qr">
+<div><b>Restaurant's payment QR</b><div id="qrpv"></div>
+  <input id="qrfile" type="file" accept="image/*" hidden>
+  <div class="row"><button type="button" class="alt" id="qrpick">Upload QR photo</button><button type="button" class="alt" id="qrrm" hidden>Remove</button></div></div>
+<label>Payment link inside the QR (optional) <input name="payment_link" maxlength="500" placeholder="https://..."></label>
+<div class="muted">Scan your QR with the phone camera and copy the link it shows. Customers ordering on a phone tap it to open the payment app directly.</div>
+<label>Extra payment instructions <textarea name="payment_instructions" maxlength="300" rows="2"></textarea></label>
+<button>Save settings</button></form></section>
+<section id="menu" hidden><button id="addDish">Add dish</button> <button id="export" class="alt">Export menu</button> <button id="import" class="alt">Import menu</button><input id="file" type="file" accept=".json" hidden><div id="dishes"></div></section>
+<section id="tables" hidden><form id="tform" class="row noprint"><input id="tnum" placeholder="New table number" required maxlength="10"><button>Add</button><button type="button" class="alt" onclick="print()">Print</button></form><div id="qrs" class="qrs"></div></section>
+<section id="sales" class="narrow" hidden></section>
+<section id="staff" class="narrow" hidden>
+<form id="staffform" class="card"><h2>Add a staff account</h2>
+<label>Name <input name="name" required minlength="2" maxlength="80" autocomplete="off"></label>
+<label>Phone number (they sign in with it) <input name="phone" type="tel" required minlength="7" maxlength="24" autocomplete="off"></label>
+<label>Role <select name="role"><option value="cashier">Cashier: confirms payments</option><option value="kitchen">Kitchen: cooks orders and sets dish availability</option></select></label>
+<label>Password (at least 12 characters) <input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<button>Add staff account</button></form>
+<div id="stafflist"></div></section>
+</main>
+<dialog id="dlg"></dialog>
+<script src="/static/common.js?v=16"></script><script src="/static/admin.js?v=11"></script></body></html>

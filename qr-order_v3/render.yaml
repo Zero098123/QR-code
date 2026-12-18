@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: qr-order
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PLATFORM_ADMIN_PHONE
+        sync: false
+      - key: PLATFORM_ADMIN_PASSWORD
+        sync: false
+      - key: LEGACY_OWNER_PHONE
+        sync: false
+      - key: LEGACY_OWNER_PASSWORD
+        sync: false

@@ -1,0 +1,20 @@
+{
+  "dishes": [
+    {"category": "Noodles", "name": "Classic Beef Noodle Soup", "price": 38000, "description": "Clear beef broth, sliced beef, radish, chili oil",
+     "options": [
+       {"name": "Noodle width", "type": "one", "choices": [{"name": "Thin", "price": 0}, {"name": "Regular", "price": 0}, {"name": "Wide", "price": 0}]},
+       {"name": "Spice", "type": "one", "choices": [{"name": "No chili", "price": 0}, {"name": "Mild", "price": 0}, {"name": "Hot", "price": 0}]},
+       {"name": "Extras", "type": "many", "choices": [{"name": "Extra beef", "price": 15000}, {"name": "Egg", "price": 4000}, {"name": "No coriander", "price": 0}]}
+     ]},
+    {"category": "Noodles", "name": "Dry Mixed Beef Noodles", "price": 40000, "description": "Hand-pulled noodles with braised beef sauce",
+     "options": [
+       {"name": "Noodle width", "type": "one", "choices": [{"name": "Thin", "price": 0}, {"name": "Regular", "price": 0}, {"name": "Wide", "price": 0}]},
+       {"name": "Extras", "type": "many", "choices": [{"name": "Extra beef", "price": 15000}, {"name": "Egg", "price": 4000}]}
+     ]},
+    {"category": "Sides", "name": "Sliced Braised Beef", "price": 32000, "description": "Cold sliced beef", "options": []},
+    {"category": "Sides", "name": "Cucumber Salad", "price": 14000, "description": "Garlic and vinegar", "options": []},
+    {"category": "Sides", "name": "Tea Egg", "price": 5000, "description": "", "options": []},
+    {"category": "Drinks", "name": "Green Tea", "price": 6000, "description": "", "options": [{"name": "Temperature", "type": "one", "choices": [{"name": "Hot", "price": 0}, {"name": "Cold", "price": 0}]}]},
+    {"category": "Drinks", "name": "Cola 0.5L", "price": 9000, "description": "", "options": []}
+  ]
+}
